@@ -3,35 +3,30 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.fixFabricJson = fixFabricJson;
 function fixFabricJson(input) {
     const json = typeof input === "string" ? safeParse(input) : (input || {});
-    if (json.type && !json.objects) {
-        console.log("🔄 Converting single object to Fabric JSON structure");
-        const out = {
-            version: "5.4.1",
-            width: 800,
-            height: 600,
-            background: "white",
-            objects: [json]
-        };
-        const objs = Array.isArray(out.objects) ? out.objects : [];
-        out.objects = objs.filter(Boolean).map(fixObj);
-        return out;
+    // Always output Fabric.js schema: version, objects, background, backgroundImage
+    let objects = [];
+    if (Array.isArray(json.objects)) {
+        objects = json.objects;
     }
-    const out = Object.assign({}, json);
-    out.version = "5.4.1";
-    out.width = num(out.width, 800);
-    out.height = num(out.height, 600);
-    if (typeof out.background === "string" && /^url\(/i.test(out.background)) {
-        const m = out.background.match(/url\(([^)]+)\)/i);
-        if (m) {
-            out.backgroundImage = createBackgroundImage(stripQuotes(m[1]));
-        }
-        out.background = "white";
+    else if (json.objects) {
+        objects = [json.objects];
     }
-    if (out.background == null)
-        out.background = "white";
-    delete out.backgroundSize;
-    const objs = Array.isArray(out.objects) ? out.objects : [];
-    out.objects = objs.filter(Boolean).map(fixObj);
+    else if (Array.isArray(json)) {
+        objects = json;
+    }
+    else if (json.type) {
+        objects = [json];
+    }
+    // Fix all objects
+    objects = objects.filter(Boolean).map(fixObj);
+    // Compose output
+    const out = {
+        version: "5.4.1",
+        objects,
+        background: json.background || "white"
+    };
+    // Always add fixed backgroundImage with empty src
+    out.backgroundImage = createBackgroundImage("");
     return out;
 }
 function createBackgroundImage(src) {

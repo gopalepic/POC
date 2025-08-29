@@ -1,0 +1,23 @@
+AI says the generated-output-18 is correct for fabric.js code 
+
+on going furthur investigation , i get to know that to have background image , there should be a valid image-src(URL or base64)
+the issue with that is , to make that happen , we needed to use the real picter source
+
+
+--- IMP part 
+
+I tried copy pasting the backgroundImage part with valid sorce in the palleon website 
+
+- it give me more errors like 
+"palleon.min.js:1 Uncaught TypeError: Cannot read properties of null (reading 'filters')
+
+palleon.min.js:1 Uncaught TypeError: Cannot read properties of undefined (reading 'src')
+   
+via.placeholder.com/300x200:1  GET https://via.placeholder.com/300x200 net::ERR_NAME_NOT_RESOLVED
+Image
+loadImage @ fabric.min.js:1
+
+
+
+Prompt should give valid FABRIC.js output 
+

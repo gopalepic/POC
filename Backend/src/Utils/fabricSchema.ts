@@ -37,7 +37,7 @@ export const fabricSchema = {
         opacity: { type: "number", default: 1 },
         fill: { type: ["string", "object"], nullable: true },
         stroke: { type: ["string", "null"], nullable: true },
-        strokeWidth: { type: "number", default: 0 }
+        strokeWidth: { type: "number", default: 0 },
       },
       required: ["type"]
     },
